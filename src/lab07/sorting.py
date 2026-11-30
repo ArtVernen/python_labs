@@ -44,3 +44,7 @@ def selection_sort(nums):
         result[i], result[smallest] = result[smallest], result[i]
 
     return result
+
+
+
+
