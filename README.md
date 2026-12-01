@@ -24,3 +24,5 @@
 [Лаба 6](https://github.com/ArtVernen/python_labs/blob/main/src/lab06/README.md)
 
 [Лаба 7](https://github.com/ArtVernen/python_labs/blob/main/src/lab07/README.md)
+
+[Лаба 8](https://github.com/ArtVernen/python_labs/blob/main/src/lab08/README.md)
