@@ -1,4 +1,3 @@
-import csv
 import json
 from pathlib import Path
 
@@ -41,22 +40,6 @@ def students_from_json(path):
     return students
 
 
-def students_from_csv(path):
-    students = []
-
-    with open(path, encoding="utf-8", newline="") as file:
-        reader = csv.DictReader(file)
-
-        for i, row in enumerate(reader, 2):
-            try:
-                row["gpa"] = float(row["gpa"])
-                students.append(student_from_dict(row))
-            except (ValueError, KeyError, TypeError) as error:
-                raise ValueError(f"Строка CSV {i}: {error}") from None
-
-    return students
-
-
 if __name__ == "__main__":
     folder = Path(__file__).resolve().parents[2] / "data" / "lab08"
 
@@ -80,8 +63,3 @@ if __name__ == "__main__":
     good = students_from_json(folder / "students_bad.json")
 
     print("Корректных записей:", len(good))
-
-    print(
-        "\nПрочитано из CSV:",
-        len(students_from_csv(folder / "students.csv"))
-    )

@@ -109,20 +109,6 @@ def student_from_dict(d):
     )
 
 
-def update_student(rec, **fields):
-    """Возвращает новую запись с измененными полями."""
-    validate_student(rec)
-
-    for key in fields:
-        if key not in STUDENT_FIELDS:
-            raise KeyError(key)
-
-    result = rec.copy()
-    result.update(fields)
-
-    return student_from_dict(result)
-
-
 if __name__ == "__main__":
     student = make_student(
         "Соколов Артем Ильич",
@@ -134,8 +120,3 @@ if __name__ == "__main__":
     print("Студент:", format_student(student))
     print("До дня рождения:", student_age(student, date(2026, 9, 19)))
     print("В день рождения:", student_age(student, date(2026, 9, 20)))
-
-    new_student = update_student(student, gpa=4.8)
-
-    print("Старый GPA:", student["gpa"])
-    print("Новый GPA:", new_student["gpa"])
