@@ -65,14 +65,10 @@ def list_students(path, sort_by=None):
     if sort_by is None:
         return students
 
-    elif sort_by == "fio":
-        return sorted(students, key=lambda s: s["fio"])
-
-    elif sort_by == "gpa":
-        return sorted(students, key=lambda s: s["gpa"])
-
-    else:
+    if sort_by not in ("fio", "gpa"):
         raise ValueError("Неизвестный способ сортировки")
+
+    return sorted(students, key=lambda s: s[sort_by])
 
 
 def find_students(path, substr):
@@ -80,7 +76,7 @@ def find_students(path, substr):
     result = []
 
     for student in students:
-        if substr.lower() in student["fio"].lower():
+        if substr.casefold() in student["fio"].casefold():
             result.append(student)
 
     return result
@@ -97,7 +93,8 @@ def remove_student(path, fio):
         else:
             result.append(student)
 
-    save_students(path, result)
+    if count > 0:
+        save_students(path, result)
 
     return count
 

@@ -69,11 +69,17 @@ def main():
         elif args.command == "list":
             students = list_students(args.db, args.sort)
 
+            if not students:
+                print("Список студентов пуст")
+
             for student in students:
                 print(format_student(student))
 
         elif args.command == "find":
             students = find_students(args.db, args.q)
+
+            if not students:
+                print("Студенты не найдены")
 
             for student in students:
                 print(format_student(student))
@@ -94,10 +100,15 @@ def main():
             if args.birthdate is not None:
                 fields["birthdate"] = args.birthdate
 
+            if not fields:
+                raise ValueError(
+                    "Укажите хотя бы одно поле для обновления"
+                )
+
             if update_student(args.db, args.fio, **fields):
                 print("Данные обновлены")
             else:
-                print("Студент не найден")
+                raise ValueError("Студент не найден")
 
     except (ValueError, KeyError, OSError) as error:
         print("Ошибка:", error, file=sys.stderr)
